@@ -1,0 +1,15 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <PackageId>SAT_ArenaAllocator</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>Alexander Zhelnin aka kulibin_s</Authors>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>SAT_ArenaAllocator</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Description>Arena Allocator</Description>
+    <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+  </PropertyGroup>
+
+</Project>
