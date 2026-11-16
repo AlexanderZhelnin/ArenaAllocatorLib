@@ -1,29 +1,29 @@
-Этот проект представляет собобой Pool Arena, для быстрого выделения блоков Memory<T> и освобожения всей Arena за один Dispose. Это даёт существенный прирост производительности, подобный подход часто применяется например в языке Golang
+Р­С‚РѕС‚ РїСЂРѕРµРєС‚ РїСЂРµРґСЃС‚Р°РІР»СЏРµС‚ СЃРѕР±РѕР±РѕР№ Pool Arena, РґР»СЏ Р±С‹СЃС‚СЂРѕРіРѕ РІС‹РґРµР»РµРЅРёСЏ Р±Р»РѕРєРѕРІ Memory<T> Рё РѕСЃРІРѕР±РѕР¶РµРЅРёСЏ РІСЃРµР№ Arena Р·Р° РѕРґРёРЅ Dispose. Р­С‚Рѕ РґР°С‘С‚ СЃСѓС‰РµСЃС‚РІРµРЅРЅС‹Р№ РїСЂРёСЂРѕСЃС‚ РїСЂРѕРёР·РІРѕРґРёС‚РµР»СЊРЅРѕСЃС‚Рё, РїРѕРґРѕР±РЅС‹Р№ РїРѕРґС…РѕРґ С‡Р°СЃС‚Рѕ РїСЂРёРјРµРЅСЏРµС‚СЃСЏ РЅР°РїСЂРёРјРµСЂ РІ СЏР·С‹РєРµ Golang
 
-[Проект который использует Arena](https://github.com/AlexanderZhelnin/CSharp-test)
+[РџСЂРѕРµРєС‚ РєРѕС‚РѕСЂС‹Р№ РёСЃРїРѕР»СЊР·СѓРµС‚ Arena](https://github.com/AlexanderZhelnin/CSharp-test)
 
 ```cs
 app.MapGet("/mapJSONBlazing", async (HttpContext context, double x = 0, double y = 0) =>
 {
-	var dA = ArenaAllocator<double>.Get();
-	var oA = ArenaAllocator<ObrazResultBlazing>.Get();
-	var lA = ArenaAllocator<LayerResultBlazing>.Get();
+ var dA = ArenaAllocator<double>.Get();
+ var oA = ArenaAllocator<ObrazResultBlazing>.Get();
+ var lA = ArenaAllocator<LayerResultBlazing>.Get();
 
-	try
+ try
     {
-        // Это моя фукнция которая производит вычисления и внутри выделяет блоки Memory<T>
+        // Р­С‚Рѕ РјРѕСЏ С„СѓРєРЅС†РёСЏ РєРѕС‚РѕСЂР°СЏ РїСЂРѕРёР·РІРѕРґРёС‚ РІС‹С‡РёСЃР»РµРЅРёСЏ Рё РІРЅСѓС‚СЂРё РІС‹РґРµР»СЏРµС‚ Р±Р»РѕРєРё Memory<T>
         var result = Init.ls.BuildBlazing(
             dA,
             oA,
             lA);
 
-        // Результат, в котором есть блоки Memory<T> сериализуется, например через JsonConverter
+        // Р РµР·СѓР»СЊС‚Р°С‚, РІ РєРѕС‚РѕСЂРѕРј РµСЃС‚СЊ Р±Р»РѕРєРё Memory<T> СЃРµСЂРёР°Р»РёР·СѓРµС‚СЃСЏ, РЅР°РїСЂРёРјРµСЂ С‡РµСЂРµР· JsonConverter
         context.Response.ContentType = "application/json";
         await context.Response.WriteAsJsonAsync(result);
     }
     finally
     {
-        // Арены возвращаются в Pool
+        // РђСЂРµРЅС‹ РІРѕР·РІСЂР°С‰Р°СЋС‚СЃСЏ РІ Pool
         dA.Dispose();
         oA.Dispose();
         lA.Dispose();
@@ -31,4 +31,4 @@ app.MapGet("/mapJSONBlazing", async (HttpContext context, double x = 0, double y
 }
 ```
 
-Использование Arena allocator позволило ускорить вызовы от 30% до 60%, в зависимости от задачи
+РСЃРїРѕР»СЊР·РѕРІР°РЅРёРµ Arena allocator РїРѕР·РІРѕР»РёР»Рѕ СѓСЃРєРѕСЂРёС‚СЊ РІС‹Р·РѕРІС‹ РѕС‚ 30% РґРѕ 60%, РІ Р·Р°РІРёСЃРёРјРѕСЃС‚Рё РѕС‚ Р·Р°РґР°С‡Рё
